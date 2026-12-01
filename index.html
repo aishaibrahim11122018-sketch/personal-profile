@@ -1,60 +1,407 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Personal Profile - Aisha Noreen</title>
-
-    <!-- Connect CSS File -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Aisha Noreen — Automation Specialist | n8n & AI Calling Agents</title>
+<meta name="description" content="Aisha Noreen builds n8n workflow automations and AI calling agents that capture leads, book appointments, and follow up — 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F3; --bg2:#FFFFFF; --surface:#FFFFFF; --surface2:#EEF3F0;
+  --ink:#101613; --muted:#5A6660; --line:#DDE5E0;
+  --teal:#0A7A66; --teal-dark:#065F4E; --teal-soft:#DFF3ED;
+  --amber:#E85D26; --amber-soft:#FFEEE6; --gold:#E9A331;
+  --radius:18px;
+  --shadow:0 18px 40px rgba(10,40,32,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0B100E; --bg2:#0F1512; --surface:#151D19; --surface2:#1B2621;
+    --ink:#EDF3F0; --muted:#9AA8A1; --line:#26332D;
+    --teal:#2EC4A6; --teal-dark:#2EC4A6; --teal-soft:#14342D;
+    --amber:#FF7A45; --amber-soft:#332017; --shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;min-height:44px}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* NAV */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
+.avatar{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.logo small{display:block;font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.navlinks{display:none;gap:28px;font-size:14px;font-weight:600;color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{opacity:.88}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-sm{padding:10px 16px;font-size:14px}
+@media(min-width:760px){.navlinks{display:flex}}
+@media(max-width:640px){
+  .nav{gap:10px}
+  .logo{gap:8px;font-size:15px;min-width:0}
+  .logo small{font-size:10px;white-space:nowrap}
+  .avatar{width:36px;height:36px;border-radius:10px;font-size:14px;flex:0 0 36px}
+  header .btn{white-space:nowrap;padding:10px 14px;font-size:13px;flex-shrink:0}
+  h1{font-size:40px}
+}
+/* HERO */
+.hero{padding:56px 0 28px}
+.hero-grid{display:grid;gap:36px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}.hero{padding:72px 0 40px}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+h1{font-size:clamp(38px,6vw,62px);line-height:.98;letter-spacing:-.04em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;color:var(--teal)}
+h1 .orange{color:var(--amber)}
+.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:13px;font-weight:600;background:var(--surface2);border:1px solid var(--line);padding:8px 11px;border-radius:999px}
+/* visual card */
+.visual{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px;overflow:hidden}
+.visual-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.visual-head b{font-size:14px}
+.live{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:6px 9px;border-radius:999px}
+.flow{padding:18px 0 6px;display:flex;flex-direction:column;gap:0}
+.node{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+.node-icon{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.node b{font-size:14px;display:block;line-height:1.2}
+.node p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.connector{width:2px;height:18px;background:var(--line);margin-left:32px;position:relative}
+.connector:after{content:"";position:absolute;left:50%;top:0;width:6px;height:6px;background:var(--teal);border-radius:50%;transform:translateX(-50%);animation:drop 2s infinite}
+@keyframes drop{0%{top:0;opacity:0}25%{opacity:1}100%{top:14px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.connector:after{animation:none}}
+.call-card{margin-top:14px;background:#101613;color:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
+@media(prefers-color-scheme:dark){.call-card{background:#fff;color:#111}}
+.wave{display:flex;gap:3px;align-items:center;height:28px}
+.wave i{display:block;width:3px;background:var(--amber);border-radius:99px;animation:w 1s ease-in-out infinite}
+.wave i:nth-child(2){height:22px;animation-delay:.1s}.wave i:nth-child(1){height:12px}.wave i:nth-child(3){height:28px;animation-delay:.2s}.wave i:nth-child(4){height:16px;animation-delay:.3s}.wave i:nth-child(5){height:20px;animation-delay:.15s}
+@keyframes w{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+.call-card b{font-size:14px}.call-card p{margin:0;font-size:13px;opacity:.75}
+/* STRIP */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);margin-top:36px}
+.strip-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(min-width:800px){.strip-inner{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:20px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat strong{font-size:22px;letter-spacing:-.03em;display:block}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+/* SECTIONS */
+section{padding:64px 0}
+.sec-head{max-width:680px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 10px}
+.sec-head p{color:var(--muted);margin:0;font-size:17px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+/* services */
+.services{display:grid;gap:14px}
+@media(min-width:800px){.services{grid-template-columns:1fr 1fr}}
+.service{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.service-num{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:12px}
+.service h3{margin:10px 0 8px;font-size:20px;letter-spacing:-.02em}
+.service p{color:var(--muted);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.service.featured{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.service.featured p{color:color-mix(in srgb, var(--bg) 72%, transparent)}
+.service.featured .tag{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.15);color:inherit}
+/* workflow tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;font-size:14px}
+.tab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.workflow-box{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.workflow-box h3{margin:0 0 6px;font-size:22px}
+.workflow-box>p{color:var(--muted);margin:0 0 18px}
+.steps{display:grid;gap:10px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step span{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--teal);text-transform:uppercase}
+.step b{display:block;margin:8px 0 4px;font-size:15px;line-height:1.3}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+.outcome{margin-top:16px;background:var(--teal-soft);border-radius:14px;padding:14px 16px;font-size:14px}
+.outcome b{color:var(--teal-dark)}
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tool{padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:14px}
+.tool.hot{border-color:var(--teal);color:var(--teal)}
+/* process */
+.process{display:grid;gap:12px}
+@media(min-width:800px){.process{grid-template-columns:repeat(5,1fr)}}
+.pstep{padding:18px;border-top:3px solid var(--line);background:var(--surface);border-radius:0 0 16px 16px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pstep:first-child{border-top-color:var(--teal)}
+.pstep b{font-size:28px;letter-spacing:-.04em}
+.pstep h4{margin:6px 0 6px;font-size:15px}
+.pstep p{margin:0;font-size:13px;color:var(--muted)}
+/* calculator */
+.calc{display:grid;gap:20px;background:var(--ink);color:var(--bg);border-radius:24px;padding:24px}
+@media(min-width:860px){.calc{grid-template-columns:1.1fr .9fr;padding:32px}}
+.calc h3{font-size:26px;margin:0 0 8px;letter-spacing:-.02em}
+.calc p{opacity:.75;margin:0}
+.field{margin-top:20px}
+.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+.field label output{font-family:"JetBrains Mono",monospace}
+input[type=range]{width:100%;accent-color:var(--amber);min-height:32px}
+.result{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
+.result strong{font-size:38px;letter-spacing:-.04em;display:block;line-height:1}
+.result span{font-size:13px;opacity:.75;font-weight:600}
+/* faq + contact */
+.faq{display:grid;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);margin:0 0 16px}
+.contact{display:grid;gap:20px}
+@media(min-width:860px){.contact{grid-template-columns:.9fr 1.1fr}}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+.form{display:grid;gap:12px}
+.form input,.form select,.form textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.form textarea{min-height:110px;resize:vertical}
+.brief{white-space:pre-wrap;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:14px;min-height:120px}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
 </head>
-
 <body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><span class="avatar">AN</span><span>Aisha Noreen<small>Automation Specialist</small></span></a>
+  <nav class="navlinks"><a href="#services">Services</a><a href="#workflows">Workflows</a><a href="#process">Process</a><a href="#calculator">Time Saved</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-teal btn-sm" href="#contact">Prepare a brief →</a>
+</div></header>
 
-    <!-- Profile Container -->
-    <div class="container">
-
-        <h1>Aisha Noreen</h1>
-
-        <h2>About Me</h2>
-
-        <p>
-            Hello! My name is Aisha Noreen. I am a passionate web development
-            learner interested in creating modern and user-friendly websites.
-        </p>
-
-        <p>
-            I enjoy learning new technologies, improving my coding skills,
-            and building creative web projects.
-        </p>
-
-
-        <h2>Skills</h2>
-
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>WordPress</li>
-            <li>Responsive Web Design</li>
-        </ul>
-
-
-        <h2>Contact</h2>
-
-        <p>
-            You can contact me through email:
-
-            <a href="mailto:hello.aisha14@gmail.com">
-                hello.aisha14@gmail.com
-            </a>
-        </p>
-
+<main id="top">
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> Available for new automation projects</span>
+      <h1>I build systems that <em>work</em> while you <span class="orange">sleep.</span></h1>
+      <p class="lead">I'm <strong>Aisha Noreen</strong> — an automation specialist focused on <strong>n8n workflows</strong> and <strong>AI calling agents</strong>. I connect your tools, capture every lead, and automate the follow-up so no opportunity slips through.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Prepare a project brief</a>
+        <a class="btn btn-outline" href="#workflows">See what I build ↓</a>
+      </div>
+      <div class="hero-meta">
+        <span class="chip">⚡ n8n Expert Workflows</span><span class="chip">📞 AI Voice Agents</span><span class="chip">🔗 CRM & API Integrations</span><span class="chip">🤖 Lead Automation</span>
+      </div>
     </div>
 
-</body>
+    <div class="visual" aria-label="Example automation workflow">
+      <div class="visual-head"><b>n8n — Example Workflow</b><span class="live">EXAMPLE</span></div>
+      <div class="flow">
+        <div class="node"><div class="node-icon" style="background:var(--teal-soft)">🌐</div><div><b>New lead arrives</b><p>Website form, Facebook, WhatsApp or Google Sheet</p></div></div>
+        <div class="connector"></div>
+        <div class="node"><div class="node-icon" style="background:var(--amber-soft)">🧠</div><div><b>AI qualifies the lead</b><p>Scores intent, enriches data, routes to the right pipeline</p></div></div>
+        <div class="connector"></div>
+        <div class="node"><div class="node-icon" style="background:#E0E7FF">📞</div><div><b>AI agent calls right away</b><p>Natural voice call — confirms interest & books a meeting</p></div></div>
+        <div class="connector"></div>
+        <div class="node"><div class="node-icon" style="background:var(--teal-soft)">✅</div><div><b>CRM updated + team notified</b><p>Pipeline updated, plus email / chat follow-up sent</p></div></div>
+      </div>
+      <div class="call-card">
+        <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+        <div><b>AI Calling Agent — sample script</b><p>“Hi, thanks for your interest… Would you like me to book you an appointment?”</p></div>
+      </div>
+    </div>
+  </div>
+</div>
 
+<div class="strip"><div class="wrap strip-inner">
+  <div class="stat"><strong>24 / 7</strong><span>Designed to run around the clock</span></div>
+  <div class="stat"><strong>Instant</strong><span>Follow-up when a lead arrives</span></div>
+  <div class="stat"><strong>n8n + APIs</strong><span>Connect the tools you already use</span></div>
+  <div class="stat"><strong>Less manual</strong><span>Copy-pasting & data entry</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head"><span class="kicker">What I do</span><h2>Automation that removes busywork, not just adds tools.</h2><p>Two specialties, one goal: give you back hours every week and make sure every lead gets a fast, consistent follow-up.</p></div>
+  <div class="services">
+    <article class="service featured">
+      <span class="service-num">01 — CORE SPECIALTY</span>
+      <h3>📞 AI Calling Agents</h3>
+      <p>Human-sounding voice agents that call, qualify, and book — for inbound and outbound. They handle FAQs, confirm appointments, re-activate old leads, and transfer hot calls to you live.</p>
+      <div class="tags"><span class="tag">Outbound lead calls</span><span class="tag">Inbound receptionist</span><span class="tag">Appointment booking</span><span class="tag">Lead reactivation</span><span class="tag">Call summaries</span></div>
+    </article>
+    <article class="service">
+      <span class="service-num">02 — CORE SPECIALTY</span>
+      <h3>⚡ n8n Workflow Automation</h3>
+      <p>Custom n8n workflows that connect your CRM, forms, sheets, email, WhatsApp and calendar. No more copy-pasting, chasing, or forgetting to follow up.</p>
+      <div class="tags"><span class="tag">Lead pipelines</span><span class="tag">CRM sync</span><span class="tag">Email / WhatsApp sequences</span><span class="tag">Reports & alerts</span></div>
+    </article>
+    <article class="service">
+      <span class="service-num">03</span>
+      <h3>🎯 Lead Capture & Follow-Up Systems</h3>
+      <p>From first click to booked call: instant notifications, AI qualification, multi-channel follow-up, and a clean pipeline you can actually trust.</p>
+      <div class="tags"><span class="tag">Speed-to-lead</span><span class="tag">No-show reduction</span><span class="tag">Pipeline cleanup</span></div>
+    </article>
+    <article class="service">
+      <span class="service-num">04</span>
+      <h3>🔗 Integrations & Custom AI Workflows</h3>
+      <p>OpenAI-powered classification, summaries, content and support workflows — plus API integrations between tools that don't normally talk to each other.</p>
+      <div class="tags"><span class="tag">OpenAI / LLMs</span><span class="tag">APIs & Webhooks</span><span class="tag">Google Workspace</span><span class="tag">Airtable & Sheets</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="workflows" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Workflows I build</span><h2>Pick a workflow. See how it runs.</h2><p>Example systems I can build for businesses that depend on leads, appointments and fast follow-up.</p></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-w="lead">🚀 Instant Lead Follow-Up</button>
+    <button class="tab" data-w="call">📞 AI Calling Agent</button>
+    <button class="tab" data-w="booking">📅 Booking & Reminders</button>
+  </div>
+  <div class="workflow-box">
+    <h3 id="wfTitle"></h3><p id="wfDesc"></p>
+    <div class="steps" id="wfSteps"></div>
+    <div class="outcome" id="wfOutcome"></div>
+  </div>
+
+  <div style="margin-top:28px">
+    <p class="kicker" style="margin-bottom:12px">Core tools & what I can integrate with</p>
+    <div class="tools">
+      <span class="tool hot">n8n — core</span><span class="tool hot">AI Voice / Calling Agents — core</span><span class="tool">Can integrate: OpenAI</span><span class="tool">CRMs</span><span class="tool">Google Sheets</span><span class="tool">Airtable</span><span class="tool">WhatsApp</span><span class="tool">Gmail</span><span class="tool">Slack</span><span class="tool">Calendars & Booking</span><span class="tool">Webhooks & APIs</span>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Final toolset depends on your project — we pick what fits your existing stack.</p>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sec-head"><span class="kicker">How we work</span><h2>From messy manual process to a system that just runs.</h2></div>
+  <div class="process">
+    <div class="pstep"><b>01</b><h4>Discover</h4><p>We map where time is leaking — leads, follow-ups, data entry, bookings.</p></div>
+    <div class="pstep"><b>02</b><h4>Map</h4><p>I design the workflow on paper first: triggers, decisions, fallbacks.</p></div>
+    <div class="pstep"><b>03</b><h4>Build</h4><p>I build in n8n, connect your tools, and train the voice agent on your FAQs & tone.</p></div>
+    <div class="pstep"><b>04</b><h4>Test</h4><p>Real test leads & calls, edge cases, and fixes before anything goes live.</p></div>
+    <div class="pstep"><b>05</b><h4>Launch & Tune</h4><p>Go live, monitor logs & call summaries, and improve week by week.</p></div>
+  </div>
+</div></section>
+
+<section id="calculator" style="padding-top:0"><div class="wrap">
+  <div class="calc">
+    <div>
+      <span class="kicker" style="color:var(--gold)">Try it — time saved calculator</span>
+      <h3>How much time is manual work costing you?</h3>
+      <p>Drag the sliders to match your week. This is the time a workflow + calling agent can hand back to you.</p>
+      <div class="field"><label>Repetitive tasks per week <output id="oTasks">40</output></label><input type="range" id="rTasks" min="5" max="200" value="40"></div>
+      <div class="field"><label>Minutes per task <output id="oMins">10 min</output></label><input type="range" id="rMins" min="2" max="60" value="10"></div>
+      <div class="field"><label>Your time value per hour <output id="oRate">$25</output></label><input type="range" id="rRate" min="10" max="150" value="25"></div>
+    </div>
+    <div class="result">
+      <span>YOU COULD SAVE</span>
+      <strong id="resHours">6.7 hrs / week</strong>
+      <p style="margin:12px 0 0"><span id="resMonth">≈ 29 hours a month</span><br><span id="resMoney">≈ $725 / month in time value</span></p>
+      <a href="#contact" class="btn btn-teal" style="margin-top:18px;width:100%">Get this automated →</a>
+      <p style="font-size:12px;margin-top:10px">Estimate only — your audit will use your real process.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Questions</span><h2>Before you ask</h2></div>
+  <div class="faq">
+    <details><summary>Do I need n8n already set up?</summary><p>No. I can set up n8n for you (cloud or self-hosted), connect your tools, and hand over workflows you own — no lock-in to a platform you don't control.</p></details>
+    <details><summary>Will an AI calling agent sound robotic?</summary><p>Modern voice agents use natural voices, handle interruptions, and follow your script and FAQs. Every call is recorded/transcribed and summarised into your CRM, and hot leads can be transferred to a human instantly.</p></details>
+    <details><summary>What businesses is this best for?</summary><p>Any business that lives on leads and appointments: agencies, real estate, clinics, coaches, home services, e-commerce and sales teams. If follow-up speed matters, automation pays for itself.</p></details>
+    <details><summary>How do we start?</summary><p>Send a project brief below with what you want to automate. I'll reply with what I'd build first, what tools it needs, and the next step — starting with the workflow that saves the most time.</p></details>
+  </div>
+</div></section>
+
+<section id="contact" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+  <div class="contact">
+    <div>
+      <span class="kicker">Start a project</span>
+      <h2 style="font-size:36px;letter-spacing:-.03em;line-height:1.05;margin:10px 0 12px">Tell me what you want to stop doing manually.</h2>
+      <p style="color:var(--muted)">Fill this in and it turns into a clean project brief you can copy and share with me. The more specific you are about the process, the faster I can scope it.</p>
+      <div class="contact-card" style="margin-top:18px">
+        <b>Best first projects</b>
+        <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted)">
+          <li>Instant lead follow-up + AI call as soon as a lead arrives</li>
+          <li>Appointment booking, reminders & no-show follow-up</li>
+          <li>Old lead reactivation campaign with a voice agent</li>
+          <li>CRM cleanup: every form, sheet & inbox in one pipeline</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contact-card">
+      <form class="form" id="briefForm" onsubmit="return false">
+        <input id="fName" placeholder="Your name *" required>
+        <input id="fBiz" placeholder="Business / what you sell">
+        <select id="fType">
+          <option>AI Calling Agent</option><option>n8n Workflow Automation</option><option>Lead Follow-Up System</option><option>Booking & Reminders</option><option>Full automation setup (all of the above)</option><option>Not sure — advise me</option>
+        </select>
+        <textarea id="fDesc" placeholder="What do you do manually right now that you want automated? e.g. New leads come from Facebook, I copy them to Sheets and call them hours later..."></textarea>
+        <input id="fTools" placeholder="Tools you already use (CRM, Sheets, WhatsApp, Calendly...)">
+        <button class="btn btn-teal" id="genBtn" type="button">Generate my project brief ↓</button>
+      </form>
+      <div style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:14px">Your brief</b><button class="btn btn-outline btn-sm" id="copyBtn" type="button">Copy brief</button></div>
+        <div class="brief" id="briefOut">Your brief will appear here — fill the form and tap Generate.</div>
+        <p id="copyMsg" style="font-size:13px;color:var(--teal);margin:8px 0 0"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%"><span>© Aisha Noreen — Automation Specialist · n8n & AI Calling Agents</span><span>Built to save time, not create more work.</span></div></footer>
+
+<script>
+var workflows={
+  lead:{title:"Instant Lead Follow-Up — never lose a lead to slow replies",desc:"The moment a lead comes in, n8n captures, enriches and follows up across channels — while your competitors are still checking their inbox.",steps:[["1 · Trigger","Lead captured","Form, ad, WhatsApp or sheet — captured instantly, 24/7."],["2 · Qualify","AI scores & routes","AI checks intent, budget & fit, then routes to the right pipeline."],["3 · Follow up","Call + message right away","Voice agent calls, WhatsApp & email follow automatically if no answer."],["4 · Book","CRM + calendar synced","Meeting booked, CRM updated, your team gets a Slack alert."]],outcome:"<b>Result:</b> Every lead contacted right away, with a full trail in your CRM — no manual chasing."},
+  call:{title:"AI Calling Agent — your always-on sales & support caller",desc:"A voice agent trained on your business: it speaks naturally, answers questions, overcomes basic objections, and books or transfers.",steps:[["1 · Brief","Trained on your business","Your services, pricing, FAQs, tone and booking rules loaded in."],["2 · Call","Natural conversation","Handles interruptions, asks qualifying questions, sounds human."],["3 · Decide","Book, transfer or follow up","Hot lead? Live transfer. Not ready? Schedules a follow-up sequence."],["4 · Log","Summary in your CRM","Transcript, outcome & next step saved automatically after every call."]],outcome:"<b>Result:</b> Calls happen at scale — evenings, weekends, and peak hours — without hiring or missing a single lead."},
+  booking:{title:"Booking & Reminders — fewer no-shows, fuller calendar",desc:"Automate the whole appointment lifecycle: booking, confirmation, reminders, rescheduling and post-visit follow-up.",steps:[["1 · Book","Calendar connected","Client picks a time or the agent offers slots by phone/chat."],["2 · Confirm","Instant confirmation","Email + WhatsApp confirmation with location / meet link."],["3 · Remind","Smart reminders","Reminders at 24h and 1h, with one-tap reschedule if needed."],["4 · Recover","No-show follow-up","Missed it? Agent calls to rebook and updates the CRM."]],outcome:"<b>Result:</b> A calendar that fills itself and a no-show process that runs without you thinking about it."}
+};
+function renderWF(key){
+  var w=workflows[key];
+  document.getElementById('wfTitle').textContent=w.title;
+  document.getElementById('wfDesc').textContent=w.desc;
+  document.getElementById('wfOutcome').innerHTML=w.outcome;
+  var html='';
+  w.steps.forEach(function(s){html+='<div class="step"><span>'+s[0]+'</span><b>'+s[1]+'</b><p>'+s[2]+'</p></div>'});
+  document.getElementById('wfSteps').innerHTML=html;
+}
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active'); renderWF(btn.dataset.w);
+  });
+});
+renderWF('lead');
+
+function calc(){
+  var t=+document.getElementById('rTasks').value, m=+document.getElementById('rMins').value, r=+document.getElementById('rRate').value;
+  document.getElementById('oTasks').textContent=t;
+  document.getElementById('oMins').textContent=m+' min';
+  document.getElementById('oRate').textContent='$'+r;
+  var hrs=t*m/60, monthH=hrs*4.33, money=monthH*r;
+  document.getElementById('resHours').textContent=hrs.toFixed(1)+' hrs / week';
+  document.getElementById('resMonth').textContent='≈ '+Math.round(monthH)+' hours a month';
+  document.getElementById('resMoney').textContent='≈ $'+Math.round(money).toLocaleString()+' / month in time value';
+}
+['rTasks','rMins','rRate'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+calc();
+
+document.getElementById('genBtn').addEventListener('click',function(){
+  var name=document.getElementById('fName').value.trim()||'[Your name]';
+  var biz=document.getElementById('fBiz').value.trim()||'—';
+  var type=document.getElementById('fType').value;
+  var desc=document.getElementById('fDesc').value.trim()||'—';
+  var tools=document.getElementById('fTools').value.trim()||'—';
+  var brief='Hi Aisha, I\'d like help with automation.\n\nName: '+name+'\nBusiness: '+biz+'\nI\'m interested in: '+type+'\n\nWhat I do manually now:\n'+desc+'\n\nTools I already use: '+tools+'\n\nPlease let me know what you\'d build first and the next step.';
+  document.getElementById('briefOut').textContent=brief;
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var txt=document.getElementById('briefOut').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){document.getElementById('copyMsg').textContent='Copied — ready to paste and send to Aisha.'})}
+});
+</script>
+</body>
 </html>
